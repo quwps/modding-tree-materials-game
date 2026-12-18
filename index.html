@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism Drift • Crystal laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5f6ff;background:radial-gradient(ellipse at top left,#302166,transparent 65%),linear-gradient(145deg,#101638,#102e60);min-height:100vh;font:bold 15px/1.45 'Courier New',monospace}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#7179b7 1px,transparent 1.5px) 0 0/89px 109px,radial-gradient(#7263ae 1px,transparent 1px) 17px 30px/67px 71px}
+main{width:min(1080px,96%);margin:auto;padding:22px 0 48px}
+header,.row,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-2px;text-shadow:0 4px #413db7;display:flex;align-items:center;line-height:1}h1 span{color:#77f9eb;margin-left:.28em}img{image-rendering:pixelated}h1 img{width:56px;margin-right:7px}
+button{font:inherit;color:inherit;background:#272951;border:2px solid #7278ad;box-shadow:inset 0 -4px #0003,0 3px #090c26;border-radius:8px;cursor:pointer;padding:10px 13px;transition:background .12s,transform .12s}
+button:hover:not(:disabled){background:#444477;border-color:white;transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(2px)}button:focus-visible{outline:3px solid #ffdc84;outline-offset:3px}button:disabled{cursor:default;color:#b6bfdb;background:#202342;border-color:#45496e}
+button.on,.hot{background:#5444b3;border-color:#bcb1ff;color:white}
+button.mint{background:#6af6db;border-color:#c0fff5;color:#0c2542;box-shadow:inset 0 -4px #33bcb6,0 3px #080922}
+button.mint:hover:not(:disabled){background:#b0fff0}
+nav{margin:19px 0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+nav button{padding:11px 3px;font-size:16px}
+.panel{border:3px solid #adafe7;background:#10132f;border-radius:16px;overflow:hidden;box-shadow:0 6px #090c26}
+h2{background:#22264e;padding:10px 16px;font-size:18px;letter-spacing:.3px;border-bottom:2px solid #7377a7}
+.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:16px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+.pad{padding:16px;display:grid;gap:12px}
+.hero{position:relative;background:#181d4a}
+.hero img{display:block;width:100%}
+.tag{position:absolute;top:12px;left:12px;background:#090d2cde;border:1px solid #8488c4;border-radius:6px;padding:5px 10px;font-size:13px}
+b,.cyan{color:#72f9e3}.gold{color:#ffda80}.lilac{color:#c4afff}small,.sub{color:#b9c3e1;font-size:13px}strong{font-size:23px;letter-spacing:-1px}
+.bar{background:#070a22;height:19px;border-radius:6px;padding:3px;border:1px solid #686d9c;position:relative;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7673ff,#54e9e2);border-radius:3px}.bar:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 8%,#101330 8% 8.5%,transparent 8.5% 25%,#101330 25% 25.5%,transparent 25.5% 55%,#101330 55% 55.5%,transparent 55.5%)}
+.tabs{justify-content:flex-start;gap:7px}.tabs button{flex:1;padding:9px 6px}
+.buy{display:grid;grid-template-columns:45px 1fr auto;text-align:left;align-items:center;gap:10px;padding:11px}
+.buy img{width:44px}.buy small{display:block;margin-top:3px}.buy em{font-size:13px;color:#ced9ff;font-style:normal}
+.pills{display:flex;gap:16px;align-items:center}.pills div{display:grid;gap:1px}.pills b{font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{position:relative;display:grid;justify-items:center;gap:2px;border:3px solid #8589b1;background:#232747;overflow:hidden;padding:8px 2px;min-width:0;overflow-wrap:anywhere}
+.tile img{width:min(100%,110px)}.tile.lock img{filter:saturate(.4);opacity:.5}
+.tile.done{border-color:#69efd0;background:#183649}.tile i{position:absolute;bottom:0;right:0;padding:1px 6px;background:#50458c;border-radius:7px 0 0;font-style:normal}
+.board{display:grid;max-width:315px;width:100%;margin:auto;gap:6px}.board button{aspect-ratio:1;font-size:24px;padding:0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#090b24;border:2px solid #72f9e3;padding:10px 16px;border-radius:9px;z-index:5;text-align:center;width:max-content;max-width:96vw;pointer-events:none}
+#toast:empty{display:none}
+footer{text-align:center;color:#b1b9d9;margin-top:20px;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{max-width:560px;padding-top:12px}nav{gap:4px}nav button{font-size:clamp(11px,2.95vw,15px);padding:10px 0}.tiles{grid-template-columns:repeat(2,1fr)}.pills{gap:10px}.pills b{font-size:15px}.pad{padding:12px}body{font-size:14px}.buy{padding:9px;gap:5px}h1 img{width:37px}.pills small{font-size:11px}header{justify-content:space-around}.row{gap:5px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important;transform:none!important}}
+</style>
+<main><header><h1><img id="logo" alt="">PRISM<span>DRIFT</span></h1><div class="pills" id="wallet"></div></header>
+<nav aria-label="Game"></nav><div id="view"></div>
+<footer>PRISM DRIFT · v1.0 · <span id="status"></span></footer></main>
+<div role="status" id="toast"></div><input hidden id="file" type="file" accept=".json">
+<script>
+
+"use strict";
+const zones=[
+["First Light","Oxides","Quartz SiO2|Periclase MgO|Corundum Al2O3|Hematite Fe2O3|Rutile TiO2|Magnetite Fe3O4|Spinel MgAl2O4|Chrysoberyl BeAl2O4","The first signal is a tiny pulse inside clear quartz."],
+["Salt Sea","Halides","Halite NaCl|Sylvite KCl|Fluorite CaF2|Villiaumite NaF|Chlorargyrite AgCl|Bromargyrite AgBr|Cryolite Na3AlF6|Neighborite NaMgF3","A vanished ocean left a record in cubic salt."],
+["Pearl Shelf","Carbonates","Calcite CaCO3|Magnesite MgCO3|Siderite FeCO3|Rhodochrosite MnCO3|Witherite BaCO3|Strontianite SrCO3|Dolomite CaMgC2O6|Huntite Mg3CaC4O12","Shells line the old shore. Some still catch the light."],
+["Brass Hollow","Sulfides","Pyrite FeS2|Galena PbS|Sphalerite ZnS|Chalcocite Cu2S|Molybdenite MoS2|Chalcopyrite CuFeS2|Bornite Cu5FeS4|Pentlandite Fe4Ni5S8","Metallic seams carry the pulse deep underground."],
+["Moon Pools","Sulfates","Anhydrite CaSO4|Barite BaSO4|Celestine SrSO4|Anglesite PbSO4|Thenardite Na2SO4|Arcanite K2SO4|Langbeinite K2Mg2S3O12|Gypsum CaSO6H4","Water hides in the lattice. Count its atoms too."],
+["Glass Garden","Silicates","Forsterite Mg2SiO4|Fayalite Fe2SiO4|Willemite Zn2SiO4|Zircon ZrSiO4|Enstatite MgSiO3|Diopside CaMgSi2O6|Beryl Be3Al2Si6O18|Topaz Al2SiO4F2","Six-sided towers split the signal into colors."],
+["Ember Crown","Garnets","Pyrope Mg3Al2Si3O12|Almandine Fe3Al2Si3O12|Spessartine Mn3Al2Si3O12|Grossular Ca3Al2Si3O12|Andradite Ca3Fe2Si3O12|Uvarovite Ca3Cr2Si3O12|Goldmanite Ca3V2Si3O12|Knorringite Mg3Cr2Si3O12","The same framework sings a new note with every substitution."],
+["Aurora Bay","Phosphates","Xenotime YPO4|Monazite CePO4|Berlinite AlPO4|Triphylite LiFePO4|Lithiophilite LiMnPO4|Fluorapatite Ca5P3O12F|Chlorapatite Ca5P3O12Cl|Hydroxylapatite Ca5P3O13H","Tiny needles point toward the northern sky."],
+["Heavy Sky","Tungstates & molybdates","Scheelite CaWO4|Ferberite FeWO4|Hübnerite MnWO4|Stolzite PbWO4|Powellite CaMoO4|Wulfenite PbMoO4|Lindgrenite Cu3Mo2O10H2|Chillagite Pb2MoWO8","The beacon bends under a rain of heavy stars."],
+["Polar Veil","Hydroxides","Brucite MgO2H2|Gibbsite AlO3H3|Goethite FeO2H|Diaspore AlO2H|Portlandite CaO2H2|Manganite MnO2H|Malachite Cu2CO5H2|Azurite Cu3C2O8H2","A green stain becomes a map of the buried city."],
+["Sky Loom","Frameworks","Albite NaAlSi3O8|Anorthite CaAl2Si2O8|Orthoclase KAlSi3O8|Leucite KAlSi2O6|Nepheline NaAlSiO4|Petalite LiAlSi4O10|Spodumene LiAlSi2O6|Cordierite Mg2Al4Si5O18","A scaffold of tetrahedra lifts the city into orbit."],
+["Last Horizon","Optical archive","Anatase TiO2|Aragonite CaCO3|Kyanite Al2SiO5|Andalusite Al2SiO5|Sillimanite Al2SiO5|Coesite SiO2|Stishovite SiO2|Tridymite SiO2","Identical formulas, different structures. Align the last light to bring the sky back."]
+];
+const catalog=zones.flatMap(z=>z[2].split('|').map(str=>{
+ let [name,formula]=str.split(' '), atoms=Array.from(formula.matchAll(/([A-Z][a-z]?)(\d*)/g),m=>[m[1],+m[2]||1]);
+ return {name,formula,atoms,total:atoms.reduce((v,a)=>v+a[1],0)}
+}));
+const sum=a=>a.reduce((v,n)=>v+n,0), zone=s=>Math.floor(s.i/8), mineral=s=>catalog[s.i];
+function trial(s){
+ let n=(s.trials*137+37+s.run*11)%239;
+ let a=1+n%3,b=1+(n>>2)%3,c=1+(n>>4)%3;
+ let options=[];
+ for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){let z=(x*a+y*b)/c;if(Number.isInteger(z)&&z<=6&&x+y+z>3)options.push(x+y+z)}
+ return [a,b,-c,options[n%options.length]||6]
+}
+function charge(s){let t=trial(s);return sum(s.ions.map((n,i)=>n*t[i]))}
+function board(s){return s.i*4+Math.min(stage(s),3)}
+function solved(s){return s.solve.filter(n=>Math.floor(n/4)===s.i).length}
+function width(s){return zone(s)>=3?4:3}
+function pattern(s){
+ let w=width(s),seed=(board(s)+7+s.run*401)*32971,mask=0,out=0;
+ for(let k=0;k<2+zone(s)%5+Math.min(3,stage(s));k++){
+ seed=(Math.imul(seed,1664525)+1013904223)>>>0;mask|=1<<((seed>>>8)%(w*w))
+ }
+ function apply(v){let n=0;for(let j=0;j<w*w;j++)if(v>>j&1){
+ n^=1<<j;
+ for(let h=0;h<w*w;h++){
+ let dx=Math.abs(h%w-j%w),dy=Math.abs(Math.floor(h/w)-Math.floor(j/w));
+ if(zone(s)>=7&&board(s)%2?dx===1&&dy===1:dx+dy===1)n^=1<<h
+ }}return n}
+ return (apply(mask)||apply(1))^apply(s.bits)
+}
+function fresh(run=0,best=0){return {v:1,i:0,time:0,stock:0,xp:0,levels:[0,0,0],feed:[0,0],mode:0,auto:0,policy:0,marks:[],solve:[],bits:0,trials:0,ions:[1,1,1],tuned:[],boost:0,bank:1,run,best,finish:0,stamp:Date.now(),music:false,fx:true,track:0,quiet:false}}
+function feeds(s){return mineral(s).atoms.map((a,j)=>1+s.feed[j])}
+function efficiency(s){let m=mineral(s),f=feeds(s);return Math.min(...f.map((x,j)=>x/m.atoms[j][1]))*m.total/sum(f)}
+function price(s,j){return Math.ceil([12,28,54][j]*1.63**s.levels[j])}
+function buy(s,j){let c=price(s,j);if(s.xp<c||s.levels[j]>=22)return false;s.xp-=c;s.levels[j]++;return true}
+function goal(s){return [60,350,1400,4400,9000,17000,29000,45000][s.i]||Math.round(166000*(1+zone(s)*.25)*(1+s.i%8*.12)*(1+mineral(s).total/50))}
+function stage(s){return [0.08,.25,.55,1].filter(x=>s.stock>=goal(s)*x).length}
+const phases=['Nucleation','Growth','Annealing','Polishing'];
+function fit(s){return (stage(s)+mineral(s).atoms.length+zone(s)+s.run)%3}
+const modes=['Seed','Flux','Prism'];
+function stats(s){
+ let [a,b,c]=s.levels,e=efficiency(s),z=zone(s),m=mineral(s),mood=s.i<2?1:s.mode===fit(s)?1.38:1;
+ let mix=.61+.39*e, badge=1+.006*s.marks.length,focus=s.boost>0?2:1;
+ let rate=(1+a*.19)*(1+b*.11*(.45+.55*e))*(1+.08*z)*mix*mood*badge*focus*(1+.055*solved(s))*(1+stage(s)*.09)*(s.run?30:1);
+ let insight=(.7+.3*e)*(1+c*.35)*(s.mode===1&&s.i>=2?1.6:1)*(1+z*.22)*(s.run?30:1);
+ if(z>=2&&s.mode===0)rate*=1+.18*(1-e);
+ if(z>=3&&s.mode===2)rate*=1+c*.018;
+ if(z>=4&&s.tuned.includes(s.i))insight*=1.45;
+ if(z>=5&&s.policy===1)rate*=1.12;
+ if(z>=6&&s.policy===2)insight*=1.55;
+ if(z>=7&&solved(s)>=2)rate*=1.18;
+ if(z>=8&&s.mode===1)rate*=1+Math.min(.28,s.xp/100000);
+ if(z>=9&&e>.999)rate*=1.22;
+ if(z>=10&&Math.min(a,b,c)>=8)rate*=1.27;
+ if(z===11&&s.mode===fit(s))rate*=1.25;
+ if(s.auto===2&&z>=2)rate*=.81;
+ return {rate,insight}
+}
+function action(s,id){
+ if(id==='claim'){s.marks=Array.from({length:s.i+Number(!!s.finish)},(_,k)=>k);return}
+ if(s.finish)return;
+ let [key,x]=id.split('-'),j=+x,m=mineral(s);
+ if(key==='ion')s.ions[j]=s.ions[j]%6+1;
+ if(key==='submit'&&charge(s)===0&&sum(s.ions)===trial(s)[3]){
+ s.trials++;s.ions=[1,1,1];s.bank=Math.min(4,s.bank+1);s.xp+=60+180*zone(s)+s.levels[0]*100
+ }
+ if(key==='tile'&&!s.solve.includes(board(s))){s.bits^=1<<j;if(!pattern(s)){s.solve.push(board(s));s.bank=Math.min(4,s.bank+.5)}}
+ if(key==='restart')s.bits=0;
+ if(key==='buy')buy(s,j);
+ if(key==='feed')s.feed[j]=(s.feed[j]+1)%20;
+ if(key==='clear')s.feed=s.feed.map(()=>0);
+ if(key==='mode'&&s.i>=2)s.mode=j;
+ if(key==='auto'&&s.i>=1){s.auto=j;if(j===2&&zone(s)>=2)s.feed=m.atoms.map(a=>a[1]-1)}
+ if(key==='policy'&&zone(s)>=1)s.policy=j;
+ if(key==='pulse'&&s.bank>=1){s.bank--;s.boost+=120}
+ if(key==='align'&&zone(s)>=2)s.feed=m.atoms.map(a=>a[1]-1);
+ if(efficiency(s)>.999999&&!s.tuned.includes(s.i))s.tuned.push(s.i)
+}
+function advance(s){
+ if(s.i===95){s.finish=s.time;if(s.run)s.best=Math.min(s.best||Infinity,s.time);return}
+ s.bits=0;s.i++;s.stock=0;s.feed=mineral(s).atoms.map(()=>0);
+ if(s.i%8===0){s.levels=[0,0,0];s.xp=0}
+ if(s.i===1)s.auto=1;
+ if(s.auto===2&&zone(s)>=2)action(s,'align');
+ if(zone(s)>=5&&s.policy===0)s.mode=fit(s)
+}
+function tick(s,dt){
+ while(dt>1e-7&&!s.finish){
+  if(s.auto){
+   let order=[[1,1,1],[.55,1,3],[1,1,.27]][s.policy];
+   for(let k=0;k<66;k++){
+    let costs=order.map((w,j)=>s.levels[j]>=22?Infinity:price(s,j)*w);
+    if(!buy(s,costs.indexOf(Math.min(...costs))))break
+   }
+  }
+  let {rate,insight}=stats(s),step=Math.min(dt,30,s.boost||Infinity,(goal(s)*[.08,.25,.55,1][stage(s)]-s.stock)/rate+1e-7);
+  s.time+=step;dt-=step;s.xp+=step*insight;let prev=stage(s);s.stock+=step*rate;if(stage(s)!==prev){s.bits=0;if(zone(s)>=5&&s.policy===0)s.mode=fit(s)}s.boost=Math.max(0,s.boost-step);s.bank=Math.min(4,s.bank+step/1800);
+  if(s.stock>=goal(s))advance(s)
+ }
+}
+function valid(s){
+ const num=x=>Number.isFinite(x)&&x>=0&&x<1e12,int=(x,n)=>num(x)&&Number.isInteger(x)&&x<=n;
+ return s&&s.v===1&&int(s.trials,1e8)&&Array.isArray(s.ions)&&s.ions.length===3&&s.ions.every(n=>int(n,6)&&n>0)&&int(s.bits,65535)&&int(s.i,95)&&['xp','stock','time','boost','bank','run','finish','best'].every(k=>num(s[k]))&&Number.isSafeInteger(s.stamp)&&s.stamp>0&&['policy','mode','auto','track'].every(k=>int(s[k],2))&&['marks','solve','tuned','levels','feed'].every(k=>Array.isArray(s[k])&&s[k].length<=384&&s[k].every(x=>int(x,k==='solve'?383:k==='levels'?22:k==='feed'?19:95)))&&s.levels.length===3&&s.feed.length===mineral(s).atoms.length&&(s.stock<goal(s)||s.finish&&s.i===95)&&['music','fx','quiet'].every(k=>typeof s[k]==='boolean')
+}
+
+
+const cache=new Map()
+function art(id,wide=false){
+ let key=id+'-'+wide;if(cache.has(key))return cache.get(key)
+ let c=document.createElement("canvas"),w=c.width=wide?256:52,h=c.height=wide?110:52,g=c.getContext("2d"),seed=id+777;
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const rect=(x,y,a,b,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
+ const poly=(k,...p)=>{for(let y=Math.min(...p.filter((_,j)=>j%2));y<Math.max(...p.filter((_,j)=>j%2));y++){
+ let xs=[];for(let i=0;i<p.length;i+=2){let j=(i+2)%p.length;if((p[i+1]>y)!=(p[j+1]>y))xs.push(p[i]+(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1]))}
+ xs.sort((a,b)=>a-b);for(let i=0;i<xs.length;i+=2)rect(xs[i],y,xs[i+1]-xs[i],1,k)}};
+ function oval(x,y,a,b,k){for(let i=-b;i<=b;i++){let r=Math.round(a*Math.sqrt(1-i*i/b/b));rect(x-r,y+i,2*r+1,1,k)}}
+ let hue=(180+id*49)%360;
+ function star(x,y,r,k='#fff'){rect(x-r,y,2*r+1,1,k);rect(x,y-r,1,r*2+1,k);if(r>2)rect(x-1,y-1,3,3,k)}
+ function gem(x,y,r,l,tilt,H){
+ let t=x+tilt,u=y-l,d=u+Math.round(l*(.19+id%4*.035)),p=t-r,q=t+r,mid=t+Math.floor(r*.25);
+ let col=(l,a=0)=>'hsl('+(H+a)+' 94% '+l+'%)';
+ poly(col(42,47),p,d,t,u,q,d,x+r,y,x,y+4,x-r,y);
+ poly(col(72),p,d,mid,d+3,x,y+3,x-r,y);
+ poly(col(55,18),mid,d+3,q,d,x+r,y,x,y+3);
+ poly(col(33,54),x-r,y-l*.36,x,y-2,x+r,y-l*.6,x+r,y,x,y+4,x-r,y);
+ poly(col(88),p,d,t,u,mid,d+3);
+ poly(col(64,8),mid,d+3,t,u,q,d);
+ poly('#f7ffff',p,d,t,u,t-1,u+4,p+2,d+2);
+ poly(col(89),p+1,d+2,p+3,d+3,x-r+3,y-4);
+ poly(col(79,6),mid,d+3,q-2,d+1,x+2,y-l*.42);
+ poly(col(46,32),p+3,d+7,x,y-5,x-r+4,y-2)
+ }
+ if(wide){
+ let H=230+id%7*19;
+ for(let i=0;i<h;i++)rect(0,i,w,1,'hsl('+(H+i*.45)+' 62% '+(12+Math.floor(i/4)*1.5)+'%)');
+ for(let i=0;i<145;i++)rect(rand()*256,rand()*74,1,1,rand()>.6?'#fff':'#978dcf');
+ oval(199,31,17,17,'#bb9dff');oval(199,31,15,15,'#ffe4e4');oval(204,26,14,14,'#6150a6');
+ for(let i=0;i<23;i++)rect(rand()*248,36+rand()*35,rand()*32,1,'#ae87ed');
+ for(let j=0;j<3;j++)for(let i=-10;i<285;i+=12){
+ let y=Math.round(63+12*j-rand()*24+Math.sin(i/20)*7);
+ poly(['#644499','#362877','#19194c'][j],i-30,90,i,y,i+25,90);
+ poly(['#9561ba','#544197','#303273'][j],i,y,i+25,90,i+9,85)
+ }
+ rect(0,80,256,30,'#392d83');
+ for(let i=0;i<240;i++)rect(rand()*256,81+rand()*29,1+rand()*12,1,rand()>.8?'#9d76ee':'#5046a4');
+ for(let x of [0,225])for(let i=0;i<15;i++){let a=x+rand()*31,b=12+rand()*33;poly('#13163f',a-7,93,a,93-b,a+7,93);rect(a-1,90,2,12,'#13163f')}
+ oval(128,97,77,12,'#13123a');oval(128,93,72,10,'#5652ad');oval(128,91,64,9,'#141740');oval(128,90,54,7,'#83edff');oval(128,90,51,6,'#21628d');
+ for(let i=0;i<22;i++){let a=rand()*116+68;oval(a,92+rand()*6,2+Math.floor(rand()*5),2,'#282260')}
+ for(let j of [-1,1]){gem(128+j*18,87,10,39+id%6,j*14,hue+40);gem(128+j*27,90,6,18,j*11,hue-18)}
+ gem(128,87,16,65,0,hue);
+ gem(118,92,7,25,-6,hue+12);gem(138,92,6,18,6,hue+45);
+ for(let [x,y,r] of [[88,36,3],[150,27,2],[116,41,4],[164,69,3],[42,18,2],[70,62,1],[210,56,2],[136,62,2]])star(x,y,r)
+ }else{
+ oval(26,44,21,4,'#080c22');
+ for(let j of [-1,1])gem(26+j*7,41,5,15+Math.floor(rand()*12),j*8,hue+35);
+ gem(26,41,8+id%3,34,Math.round(rand()*6-3),hue);
+ for(let i=0;i<3;i++)gem(17+i*9,43,4,6+Math.floor(rand()*8),(i-1)*4,hue+i*16);
+ star(9,14,2);star(41,10,3);star(23,17,2)
+ }
+ let uri=c.toDataURL();cache.set(key,uri);return uri
+}
+let audio,beat=0;
+function note(n,d=.25,v=.035,type='sine',delay=0){
+ if(!audio)return;let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;
+ o.type=type;o.frequency.value=220*2**(n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.00001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)
+}
+const songs=['Glass Tide','Slow Orbit','Violet Rain'];
+setInterval(()=>{
+ if(!audio||!s.music)return;
+ let t=s.track,b=beat++%64,k=[[0,7,14,19,16,14,7,11],[12,10,7,3,0,7,10,15],[7,12,16,21,19,14,12,4]][t][b%8],r=[[0,-5,-3,-7],[0,3,-2,-5],[0,-3,5,2]][t][b>>4];
+ if(!(b%8)){note(r-12,2.8,.048,'triangle');note(r+7,2.2,.012)}
+ if(b%4!==3)note(r+k,1,.024,'sine');if(b%8===6)note(r+k+12,.7,.009,'triangle',.16)
+},315)
+
+const $=q=>document.querySelector(q),key='prism-drift-1';
+let s=fresh(),tab=0,page=0,chosen=0,toastTimer,away=0,storeOK=true;
+function msg(t){$('#toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4000)}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));storeOK=true}catch{storeOK=false}}
+function elapsed(){let now=Date.now(),d=Math.max(0,(now-s.stamp)/1000);s.stamp=now;tick(s,d);return d}
+try{let old=JSON.parse(localStorage.getItem(key));if(valid(old)){s=old;away=elapsed()}}catch{storeOK=false}
+const fmt=n=>Math.floor(n).toLocaleString('en-US'),clock=n=>n>=3600?Math.floor(n/3600)+'h '+Math.floor(n/60%60)+'m':Math.floor(n/60)+'m '+Math.floor(n%60)+'s';
+const button=(id,t,cl='',off=false)=>'<button data-act="'+id+'" class="'+cl+'" '+(off?'disabled':'')+'>'+t+'</button>';
+const select=(id,labels,pick)=>'<div class="tabs">'+labels.map((x,j)=>button(id+'-'+j,x,j===pick?'on':'')).join('')+'</div>';
+const box=(title,content)=>'<section class="panel"><h2 class="row">'+title+'</h2><div class="pad">'+content+'</div></section>';
+const icon=(i,wide=false)=>'<img alt="" src="'+art(i,wide)+'">';
+const show=f=>f.replace(/\d+/g,n=>'<sub>'+n+'</sub>');
+const perks=['Autobuy starts after Quartz.','Choose an upgrade priority.','Auto-mix unlocks. Seed recovers up to 18% from uneven feeds.','Prism gains 1.8% per Lens level. Lattices grow to 4 × 4.','A perfect mix gives 45% more insight for this specimen.','Balanced tracks the preferred catalyst automatically. Output grants +12% growth.','Study grants +55% insight.','Solve two phases for another 18% growth. Some boards flip diagonally.','Flux converts unspent insight to a growth bonus up to 28%.','Exact ratios boost growth by another 22%.','Reach level 8 on every tool for +27% growth.','The preferred catalyst grants another 25% growth.'];
+function lab(){
+ let m=mineral(s),i=s.i,z=zone(s),r=stats(s),e=efficiency(s),p=s.stock/goal(s),f=feeds(s),need=m.atoms.map((a,j)=>f[j]/a[1]),lim=m.atoms.filter((a,j)=>need[j]===Math.min(...need)).map(a=>a[0]).join(', ');
+ return `<div class="grid"><div class="stack">
+ <section class="panel"><h2 class="row"><span>✦ ${zones[z][0]}</span><small>REGION ${z+1} / 12</small></h2>
+ <div class="hero">${icon(i,true)}<div class="tag">${zones[z][1]} · ${1+i%8}/8</div></div>
+ <div class="pad"><div class="row"><strong>${m.name} <b>${show(m.formula)}</b></strong><b>+${r.rate.toFixed(2)} /s</b></div>
+ <div class="row"><span>${fmt(s.stock)} / ${fmt(goal(s))} units</span><span class="gold">${phases[stage(s)]} · ${(100*p).toFixed(1)}%</span></div>
+ <div class="bar" role="progressbar" aria-label="Growth" aria-valuenow="${Math.floor(100*p)}"><i style="width:${100*p}%"></i></div>
+ <div class="row sub"><span>Next · ${catalog[i+1]?.name||'Sky restored'}</span><span>~${clock((goal(s)-s.stock)/r.rate)} at this rate</span></div>
+ ${button('pulse','ϟ Pulse · 2× for 2 min &nbsp; '+Math.floor(s.bank)+'/4'+(s.boost?' · '+clock(s.boost)+' left':''),'mint',s.bank<1)}
+ </div></section>
+ ${box('Element feeds <b>'+Math.round(e*100)+'% yield</b>',`<div class="tabs">${m.atoms.map(([a,n],j)=>button('feed-'+j,'<strong>'+a+'</strong> × '+f[j],f[j]===n?'on':'')).join('')}</div>
+ <p>${e>.999?'<b>✓ Balanced.</b> All feeds run out together.':'Limited by <b>'+lim+'</b>. Tap feeds to match '+m.atoms.map(a=>a[1]).join(' : ')+'.'}</p>
+ <div class="row">${button('clear','Reset feeds')}${z>=2?button('align','Match ratio','hot'):'<small>Each tap adds one part.</small>'}</div>`)}
+ </div><div class="stack">
+ ${box('Lab upgrades <b>+'+r.insight.toFixed(1)+' insight/s</b>', ['Collector','Reactor','Lens'].map((name,j)=>button('buy-'+j,icon([1,4,6][j])+'<span>'+name+' <em>Lv. '+s.levels[j]+'</em><small>'+['+19% base growth','Up to +11% growth by yield','+35% base insight'][j]+'</small></span><span class="gold">'+(s.levels[j]===22?'MAX':fmt(price(s,j))+' ✦')+'</span>','buy',s.xp<price(s,j)||s.levels[j]>=22)).join('')+
+ (i?select('auto',z>=2?['Manual','Autobuy','Auto-mix']:['Manual','Autobuy'],s.auto):'<small>Complete Quartz to unlock automatic purchases.</small>')+
+ (z?select('policy',['Balanced','Output','Study'],s.policy):'')+
+ (s.auto===2?'<small>Autobuy + perfect feeds on arrival. Mixer uses 19% of growth.</small>':''))}
+ ${box('Catalysts <span class="lilac">'+(i<2?'Locked':modes[fit(s)]+' favored')+'</span>',i<2?'Complete Periclase to unlock three catalysts.':select('mode',modes,s.mode)+'<small>Match the phase for ×1.38 growth. Flux also adds 60% insight.</small>')}
+ ${box('Field log <span class="gold">#'+String(i+1).padStart(2,'0')+'</span>','<p>'+zones[z][3]+'</p><b>'+perks[z]+'</b>'+button('tab-1','Open lattice puzzle →','hot')+'<small>Every 8 specimens, tools and insight reset. Keep medals, pulses and regional bonuses.</small>')}
+ </div></div>`
+}
+function puzzles(){
+ let w=width(s),pat=pattern(s),win=s.solve.includes(board(s)),t=trial(s),ok=charge(s)===0&&sum(s.ions)===t[3];
+ return '<div class="grid">'+box('Crystal lattice <b>'+phases[stage(s)]+'</b>',
+ '<p>Light every dark site. A tap flips itself and its '+(zone(s)>=7&&board(s)%2?'diagonal':'horizontal and vertical')+' neighbors.</p><div class="board" style="grid-template-columns:repeat('+w+',1fr)">'+Array.from({length:w*w},(_,j)=>button('tile-'+j,pat>>j&1?'○':'✦',pat>>j&1?'':'mint',win)).join('')+'</div>'+
+ (win?'<b>✓ Stable! New board next phase.</b>':button('restart','Restart lattice'))+'<small>Each solved phase adds 5.5% growth to this specimen and ½ pulse. Solved '+solved(s)+'/4.</small>')+
+ box('Charge balance <b>Trial '+(s.trials+1)+'</b>','<p>Build a neutral group of exactly <b>'+t[3]+' ions</b>. Each tile shows its charge and count. Tap to cycle from 1 to 6.</p><div class="tabs">'+s.ions.map((x,j)=>button('ion-'+j,'<strong>'+(j<2?'+':'')+t[j]+'</strong><br>× '+x)).join('')+'</div><div class="row"><span>Count '+sum(s.ions)+' / '+t[3]+'</span><span>Net charge '+charge(s)+'</span></div>'+button('submit','Bind ions · +1 pulse & insight','mint',!ok)+'<small>Pulses also recharge every 30 minutes, up to four. Trials are optional and stay available between phases.</small>'+button('tab-0','← Back to lab'))+'</div>'
+}
+function gallery(){
+ let n=s.i+Number(!!s.finish),a=catalog[chosen];
+ return box('Achievements <b>'+s.marks.length+' / 96</b>',
+ select('page',['01–24','25–48','49–72','73–96'],page)+
+ '<div class="row"><span>'+a.name+' · '+show(a.formula)+' · '+zones[Math.floor(chosen/8)][0]+'</span>'+button('claim','Claim all ('+(n-s.marks.length)+')','mint',s.marks.length>=n)+'</div>'+
+ '<small>Finish a specimen to earn its medal. Each claimed medal adds 0.6% growth. Current bonus +'+(s.marks.length*.6).toFixed(1)+'%.</small><div class="tiles">'+catalog.slice(page*24,page*24+24).map((m,j)=>{let k=j+page*24;return button('show-'+k,m.name+icon(k)+'<small>'+show(m.formula)+'</small><i>'+(s.marks.includes(k)?'✓':k<n?'★':'×')+'</i>','tile '+(k<n?'done':'lock')+(k===chosen?' on':''))}).join('')+'</div>')
+}
+function atlas(){
+ return box('Region atlas <b>'+clock(s.time)+'</b>','<p>Grow all 96 specimens to relight the sky. Every region adds a permanent rule. Growth continues offline without a time cap.</p>'+zones.map((a,j)=>'<div><h3 class="'+(j<=zone(s)?'cyan':'lilac')+'">'+(j<zone(s)||s.finish?'✓ ':j+1+'. ')+a[0]+' · '+a[1]+'</h3>'+perks[j]+'<br><small>'+catalog.slice(j*8,j*8+8).map(m=>m.name).join(' • ')+'</small></div>').join(''))
+}
+function settings(){
+ return '<div class="grid">'+box('Save options',button('save','Save now')+button('export','Export save file')+button('import','Import save file')+button('restore','Restore pre-import backup')+'<small>Autosave every 5 seconds. Use one tab per save. Export before changing browsers or moving the file.</small><p>Play time · '+clock(s.time)+'</p>')+
+ box('Jukebox',button('music','Music · '+(s.music?'On':'Off'),s.music?'on':'')+button('fx','Effects · '+(s.fx?'On':'Off'),s.fx?'on':'')+select('track',songs,s.track)+button('quiet','Popups · '+(s.quiet?'Off':'On'))+'<small>Original pixel art and synthesized score. Inspired by The Modding Tree and Celestial Incremental. Formulas use idealized compositions and flattened atom counts. Rates are fictional.</small>')+'</div>'
+}
+function sync(el,html){
+ let root=document.createElement('template');root.innerHTML=html;
+ function patch(a,b){
+ if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+ if(a.nodeType===1){
+ for(let attr of [...a.attributes])if(!b.hasAttribute(attr.name))a.removeAttribute(attr.name);
+ for(let attr of b.attributes)if(a.getAttribute(attr.name)!==attr.value)a.setAttribute(attr.name,attr.value)
+ }
+ for(let j=0;j<b.childNodes.length;j++){
+ let x=a.childNodes[j],y=b.childNodes[j];
+ if(!x)a.append(y.cloneNode(true));else if(x.nodeName!==y.nodeName)x.replaceWith(y.cloneNode(true));else patch(x,y)
+ }
+ while(a.childNodes.length>b.childNodes.length)a.lastChild.remove()
+ }
+ patch(el,root.content)
+}
+function render(){
+ let focus=document.activeElement?.dataset?.act,n=s.i+Number(!!s.finish);
+ $('#wallet').innerHTML='<div><small>✦ INSIGHT</small><b class="gold">'+fmt(s.xp)+'</b></div><div><small>SPECIMENS</small><b>'+n+' / 96</b></div>';
+ sync($('nav'),['Lab','Puzzles','Medals'+(n>s.marks.length?' ★':''),'Atlas','Settings'].map((x,j)=>button('tab-'+j,x,j===tab?'on':'')).join(''));
+ sync($('#view'),s.finish&&tab<2?box('✦ The sky is alive',icon(95,true).replace('<img','<img style="width:100%"')+'<strong>96 crystals · '+clock(s.finish)+'</strong>All twelve signals meet. Above the glass city, the first sunrise in a thousand years spills across the salt sea.'+button('replay','Start a 30× remix · new boards & phases','mint')+'<small>Remix replaces this run. A backup is kept. Fastest remix · '+(s.best?clock(s.best):'—')+'</small>'):[lab,puzzles,gallery,atlas,settings][tab]());
+ $('#status').textContent=storeOK?'Autosave on · Offline growth on':'Storage unavailable · Export your save';
+ if(focus)document.querySelector('[data-act="'+focus+'"]')?.focus({preventScroll:true})
+}
+function loop(){
+ let i=s.i,phase=stage(s),end=s.finish;
+ elapsed();
+ if(s.i!==i||s.finish!==end||phase!==stage(s)){
+ if(!s.quiet)msg(s.finish?'Sky restored!':i!==s.i?catalog[i].name+' complete · '+mineral(s).name+' unlocked':phases[stage(s)]+' · New lattice');
+ if(s.fx)[7,12,16,19].forEach((n,j)=>note(n,.5,.04,'sine',j*.1))
+ }
+ if(tab===0||i!==s.i||phase!==stage(s)||s.finish!==end)render();
+ else if(tab!==4)$('#wallet b').textContent=fmt(s.xp)
+}
+function restore(raw){
+ try{let a=JSON.parse(raw);if(!valid(a))throw Error();if(!confirm('Replace this run and back it up?'))return;
+ localStorage.setItem(key+'backup',JSON.stringify(s));s=a;elapsed();save();tab=0;render();msg('Save loaded')}catch{msg('Could not restore. Check save file and storage.')}
+}
+$('#file').onchange=async e=>{let f=e.target.files[0];if(f&&f.size<100000)restore(await f.text());else msg('Invalid save');e.target.value=''}
+document.addEventListener('click',e=>{
+ let id=e.target.closest('button')?.dataset.act;if(!id)return;
+ if(!audio&&window.AudioContext)audio=new AudioContext();
+ audio?.resume();let [k,x]=id.split('-'),j=Number(x);
+ if(k==='tab'){tab=j;if(j===2){chosen=s.i;page=Math.floor(chosen/24)}window.scrollTo(0,0)}
+ else if(k==='page'){page=j;chosen=j*24}
+ else if(k==='show')chosen=j;
+ else if(k==='track')s.track=j;
+ else if(['fx','music','quiet'].includes(k))s[k]=!s[k];
+ else if(k==='export'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='Prism-Drift-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ else if(k==='import')$('#file').click();
+ else if(k==='restore'){try{restore(localStorage.getItem(key+'backup'))}catch{msg('No backup')}}
+ else if(k==='replay'&&s.finish&&confirm('Start a fresh remix and back up this completed run?')){try{localStorage.setItem(key+'backup',JSON.stringify(s));s={...fresh(s.run+1,s.best),music:s.music,fx:s.fx,track:s.track,quiet:s.quiet};tab=0}catch{msg('Backup failed')}}
+ else action(s,id);
+ if(s.fx)note(k==='buy'?19:k==='tile'?j+5:12,.19,.035,'triangle');
+ save();render();if(k==='save')msg(storeOK?'Saved locally':'Export to keep this run')
+})
+$('#logo').src=art(0);render();if(away>60)msg('Welcome back · '+clock(away)+' away');
+setInterval(loop,500);setInterval(save,5000);window.addEventListener('pagehide',save);
+
+</script></html>
