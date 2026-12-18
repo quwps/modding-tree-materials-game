@@ -1,71 +1,41 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism Drift • Crystal laboratory</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#f5f6ff;background:radial-gradient(ellipse at top left,#302166,transparent 65%),linear-gradient(145deg,#101638,#102e60);min-height:100vh;font:bold 15px/1.45 'Courier New',monospace}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#7179b7 1px,transparent 1.5px) 0 0/89px 109px,radial-gradient(#7263ae 1px,transparent 1px) 17px 30px/67px 71px}
-main{width:min(1080px,96%);margin:auto;padding:22px 0 48px}
-header,.row,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-2px;text-shadow:0 4px #413db7;display:flex;align-items:center;line-height:1}h1 span{color:#77f9eb;margin-left:.28em}img{image-rendering:pixelated}h1 img{width:56px;margin-right:7px}
-button{font:inherit;color:inherit;background:#272951;border:2px solid #7278ad;box-shadow:inset 0 -4px #0003,0 3px #090c26;border-radius:8px;cursor:pointer;padding:10px 13px;transition:background .12s,transform .12s}
-button:hover:not(:disabled){background:#444477;border-color:white;transform:translateY(-2px)}
-button:active:not(:disabled){transform:translateY(2px)}button:focus-visible{outline:3px solid #ffdc84;outline-offset:3px}button:disabled{cursor:default;color:#b6bfdb;background:#202342;border-color:#45496e}
-button.on,.hot{background:#5444b3;border-color:#bcb1ff;color:white}
-button.mint{background:#6af6db;border-color:#c0fff5;color:#0c2542;box-shadow:inset 0 -4px #33bcb6,0 3px #080922}
-button.mint:hover:not(:disabled){background:#b0fff0}
-nav{margin:19px 0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-nav button{padding:11px 3px;font-size:16px}
-.panel{border:3px solid #adafe7;background:#10132f;border-radius:16px;overflow:hidden;box-shadow:0 6px #090c26}
-h2{background:#22264e;padding:10px 16px;font-size:18px;letter-spacing:.3px;border-bottom:2px solid #7377a7}
-.grid{display:grid;grid-template-columns:1.17fr 1fr;gap:16px;align-items:start}
-.stack{display:grid;gap:16px;min-width:0}
-.pad{padding:16px;display:grid;gap:12px}
-.hero{position:relative;background:#181d4a}
-.hero img{display:block;width:100%}
-.tag{position:absolute;top:12px;left:12px;background:#090d2cde;border:1px solid #8488c4;border-radius:6px;padding:5px 10px;font-size:13px}
-b,.cyan{color:#72f9e3}.gold{color:#ffda80}.lilac{color:#c4afff}small,.sub{color:#b9c3e1;font-size:13px}strong{font-size:23px;letter-spacing:-1px}
-.bar{background:#070a22;height:19px;border-radius:6px;padding:3px;border:1px solid #686d9c;position:relative;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7673ff,#54e9e2);border-radius:3px}.bar:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 8%,#101330 8% 8.5%,transparent 8.5% 25%,#101330 25% 25.5%,transparent 25.5% 55%,#101330 55% 55.5%,transparent 55.5%)}
-.tabs{justify-content:flex-start;gap:7px}.tabs button{flex:1;padding:9px 6px}
-.buy{display:grid;grid-template-columns:45px 1fr auto;text-align:left;align-items:center;gap:10px;padding:11px}
-.buy img{width:44px}.buy small{display:block;margin-top:3px}.buy em{font-size:13px;color:#ced9ff;font-style:normal}
-.pills{display:flex;gap:16px;align-items:center}.pills div{display:grid;gap:1px}.pills b{font-size:19px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tile{position:relative;display:grid;justify-items:center;gap:2px;border:3px solid #8589b1;background:#232747;overflow:hidden;padding:8px 2px;min-width:0;overflow-wrap:anywhere}
-.tile img{width:min(100%,110px)}.tile.lock img{filter:saturate(.4);opacity:.5}
-.tile.done{border-color:#69efd0;background:#183649}.tile i{position:absolute;bottom:0;right:0;padding:1px 6px;background:#50458c;border-radius:7px 0 0;font-style:normal}
-.board{display:grid;max-width:315px;width:100%;margin:auto;gap:6px}.board button{aspect-ratio:1;font-size:24px;padding:0}
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#090b24;border:2px solid #72f9e3;padding:10px 16px;border-radius:9px;z-index:5;text-align:center;width:max-content;max-width:96vw;pointer-events:none}
-#toast:empty{display:none}
-footer{text-align:center;color:#b1b9d9;margin-top:20px;font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}main{max-width:560px;padding-top:12px}nav{gap:4px}nav button{font-size:clamp(11px,2.95vw,15px);padding:10px 0}.tiles{grid-template-columns:repeat(2,1fr)}.pills{gap:10px}.pills b{font-size:15px}.pad{padding:12px}body{font-size:14px}.buy{padding:9px;gap:5px}h1 img{width:37px}.pills small{font-size:11px}header{justify-content:space-around}.row{gap:5px}}
-@media(prefers-reduced-motion:reduce){button{transition:none!important;transform:none!important}}
-
-[v-cloak]{display:none}
-#treeCanvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-#treeTab{isolation:isolate;position:relative;display:grid;gap:23px;padding:17px 0 23px}
-#treeTab .treeRow{display:flex;justify-content:center;gap:clamp(50px,15vw,180px)}
-.treeNode{position:relative;z-index:1;min-width:100px;border:3px solid white;color:#141535;border-radius:22px;box-shadow:inset 0 -5px #0002,0 4px #101433;padding:14px}
-.treeNode.notify{border-color:#ffda80;outline:3px solid #f5b636}
-.treeNode .tooltip{display:none}
-#app .upgCol{display:block}
-#app{min-height:160px}
-#view{position:relative}
-#boot{padding:24px;text-align:center}
-#app .panel{position:relative}
-@media(max-width:400px){.tabs{flex-wrap:wrap}.pills{flex-wrap:wrap}.buy{grid-template-columns:32px 1fr auto}.buy img{width:32px}}
-</style>
-<main><header><h1><img id="logo" alt="">PRISM<span>DRIFT</span></h1><div class="pills" id="wallet"></div></header>
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Drift | The Modding Tree</title>
+<link rel="stylesheet" href="drift.css?v=31">
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to current layer</a>
+<header>
+<h1><img id="logo" alt="">Prism Drift</h1>
+<div id="wallet"></div>
+<div class="tools"><button data-act="help" aria-haspopup="dialog">How to play</button><button data-act="tab-4">Settings</button></div>
+</header>
 <div id="boot" role="status">Loading The Modding Tree…</div>
 <div id="app" v-cloak>
-<nav aria-label="Game"><button v-for="id in ['lab','ions','medals','atlas','settings']" :key="id" :class="{on:player.tab===id}" :aria-pressed="player.tab===id" :data-act="'tab-'+['lab','ions','medals','atlas','settings'].indexOf(id)">{{tmp[id].name}}{{id==='medals' && tmp.medals.shouldNotify?' ★':''}}</button></nav>
-<div v-if="player.tab==='atlas'" id="treeTab" aria-label="Layer tree">
+<aside>
+<nav aria-label="Layer tree" id="treeTab">
 <canvas id="treeCanvas" aria-hidden="true"></canvas>
-<div class="treeRow" v-for="row in [['lab'],['ions','medals'],['atlas']]"><tree-node v-for="node in row" :key="node" :layer="node" :abb="tmp[node].symbol" prev="atlas"></tree-node></div>
+<div class="treeRow" v-for="row in [['lab'],['ions','medals'],['atlas']]">
+<tree-node v-for="node in row" :key="node" :layer="node" :abb="tmp[node].symbol" :prev="player.tab"
+:aria-current="player.tab===node?'page':null" :aria-label="tmp[node].name+(node==='medals'&&tmp.medals.shouldNotify?', unclaimed medals':'')"></tree-node>
 </div>
+</nav>
+<section id="map" aria-label="Region atlas"></section>
+</aside>
+<main id="workbench" tabindex="-1" :aria-label="tmp[player.tab].name">
 <layer-tab :layer="player.tab" :key="player.tab"></layer-tab>
+</main>
 </div>
-<footer>PRISM DRIFT · THE MODDING TREE 2.7 · <span id="status"></span></footer></main>
-<div role="status" id="toast"></div><input hidden id="file" type="file" accept=".json">
+<footer>Prism Drift 2.1 &nbsp; / &nbsp; The Modding Tree 2.7 &nbsp; / &nbsp; <span id="status"></span></footer>
+<div role="status" id="toast"></div><div class="sr" aria-live="polite" id="announce"></div>
+<input hidden id="file" type="file" accept=".json" aria-label="Choose save file">
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle">How to play</h2><form method="dialog"><button autofocus>Close</button></form></div>
+<div id="topics"></div>
+</dialog>
 <script src="https://unpkg.com/vue@2.7.16/dist/vue.min.js"></script>
 <script src="tmt-base.js?v=2"></script>
 <script src="mod.js?v=2"></script>
@@ -73,6 +43,7 @@ footer{text-align:center;color:#b1b9d9;margin-top:20px;font-size:13px}
 <script src="chemistry.js?v=2"></script>
 <script src="layers.js?v=2"></script>
 <script src="art.js?v=2"></script>
-<script src="interface.js?v=2"></script>
+<script src="handbook.js?v=31"></script>
+<script src="interface.js?v=31"></script>
 <script>try { bootDrift() } catch (error) { console.error(error); document.getElementById('boot').textContent = 'Could not load Prism Drift. Reconnect and reload. Your earlier save is preserved.' }</script>
-</html>
+</body></html>
